@@ -40,8 +40,9 @@ days of Binance 1-minute BTC. On windows starting at 18:15 UTC, like this race a
 windows it was tuned on, it finished first on about 3.5% of days and in the first ten on
 about 8%. Those days flatter it, so it was also run on windows starting at every hour of the
 day with a fresh field: first on about 1.9% of days, in the first ten on about 4.6%, which is
-the fairer guess. Out of eight close variants, this one never did worse than the first
-version of this entry in any of those tests. Its average day loses about 2.7 USDC: it is built
+the fairer guess. Against the first version of this entry (trail waking at +0.3%, washout
+under the 6-hour high) it won more often at the other start hours, 178 first places to 160
+over the 24 hours, and about as often at 18:15. Its average day loses about 2.7 USDC: it is built
 to win, not to be safe. On the bounty's dev window it made +3.52 USDC.
 
 First place is mostly the day's shape: no rule found here wins more than a few percent of
