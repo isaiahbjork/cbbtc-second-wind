@@ -1,0 +1,10 @@
+{
+  "name": "cbbtc-second-wind",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A cbBTC/USDC bot for make.fun's 24-hour BTC race: one early ride, then one washout buy held to the end.",
+  "scripts": {
+    "start": "node main.ts"
+  }
+}
