@@ -15,8 +15,8 @@ The bot takes at most two full-size positions in the 24 hours, one after the oth
 
 1. **The first pullback.** From the fifth bar on, once the close is 0.4% under the high of
    the window so far (at most the last 4 hours), it buys with all its cash. It leaves at
-   +1.5% over cost, at 1.5% under cost, on a 0.8% trail under the peak once the peak stood
-   0.3% over cost, or after 20 hours.
+   +1.5% over cost, at 1.5% under cost, or on a 0.8% trail under the peak once the peak
+   stood 0.3% over cost.
 2. **The washout.** When the first position is closed, it waits for a close 2.25% under the
    high of the last 6 hours, buys with all its cash and holds to the end of the window. Only
    a stop 1.5% under cost takes it out earlier.
@@ -36,9 +36,10 @@ modest target, then keeps its cash for the washout and gives that second trade t
 rest of the day.
 
 Against a mock field of 4,000 random dip, breakout and hold bots on 398 past days (Binance
-1-minute BTC, windows starting 18:15 UTC like this race), it finished first on about 3.5% of
-days and in the first ten on about 8%. Its average day loses about 2 USDC: it is built to
-win, not to be safe.
+1-minute BTC, windows starting 18:15 UTC like this race), it finished first on about 3.7% of
+days and in the first ten on about 8%; against a field weighted toward trend riders, as this
+race's entries are, first on about 4.9%. Its average day loses about 2 USDC: it is built to
+win, not to be safe. On the bounty's dev window it made +3.52 USDC.
 
 ## Files
 
