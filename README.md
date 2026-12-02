@@ -16,9 +16,9 @@ The bot takes at most two full-size positions in the 24 hours, one after the oth
 1. **The first pullback.** From the fifth bar on, once the close is 0.4% under the high of
    the window so far (at most the last 4 hours), it buys with all its cash. It leaves at
    +1.5% over cost, at 1.5% under cost, or on a 0.8% trail under the peak once the peak
-   stood 0.3% over cost.
+   stood 0.4% over cost.
 2. **The washout.** When the first position is closed, it waits for a close 2.25% under the
-   high of the last 6 hours, buys with all its cash and holds to the end of the window. Only
+   high of the last 12 hours, buys with all its cash and holds to the end of the window. Only
    a stop 1.5% under cost takes it out earlier.
 
 Every entry and every exit is cut into ten orders, one a bar, so no fill moves the pool much:
@@ -35,11 +35,17 @@ rising days the winner rode from near the start. This bot tries the early ride o
 modest target, then keeps its cash for the washout and gives that second trade the whole
 rest of the day.
 
-Against a mock field of 4,000 random dip, breakout and hold bots on 398 past days (Binance
-1-minute BTC, windows starting 18:15 UTC like this race), it finished first on about 3.7% of
-days and in the first ten on about 8%; against a field weighted toward trend riders, as this
-race's entries are, first on about 4.9%. Its average day loses about 2 USDC: it is built to
-win, not to be safe. On the bounty's dev window it made +3.52 USDC.
+It was tested against a mock field of 4,000 random dip, breakout and hold bots on 398 past
+days of Binance 1-minute BTC. On windows starting at 18:15 UTC, like this race and like the
+windows it was tuned on, it finished first on about 3.5% of days and in the first ten on
+about 8%. Those days flatter it, so it was also run on windows starting at every hour of the
+day with a fresh field: first on about 1.9% of days, in the first ten on about 4.6%, which is
+the fairer guess. Out of eight close variants, this one never did worse than the first
+version of this entry in any of those tests. Its average day loses about 2.7 USDC: it is built
+to win, not to be safe. On the bounty's dev window it made +3.52 USDC.
+
+First place is mostly the day's shape: no rule found here wins more than a few percent of
+days against thousands of rivals, and no handle has won two of these races.
 
 ## Files
 

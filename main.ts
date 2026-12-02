@@ -13,16 +13,19 @@ const MIN_NOTIONAL = 1_000_000n;   // 1 USDC, the smallest order the replay take
 const GUARD_NOTIONAL = 2_000_000n; // the 2 USDC round trip that meets the race's one-trade bar
 const GUARD_BARS = 3;              // bars the guard round trip takes before the plan may trade
 
-// The numbers come from a search over 398 past 24-hour windows that start at 18:15 UTC, scored
-// by how often the rule beat every bot of a 4,000-bot mock field, not by its average PnL.
+// The numbers come from a search over 398 past 24-hour windows, scored by how often the rule
+// beat every bot of a 4,000-bot mock field, not by its average PnL. They were tuned on windows
+// that start at 18:15 UTC, like this race, then checked on windows starting at every hour of the
+// day, so that a setting which only suited the 18:15 cut of those days would not be kept.
 const PLAN: Plan = {
   // Leg 1, the first pullback: 0.4% under the high of the window so far (4 hours at most).
-  // Out at +1.5%, at -1.5%, or 0.8% under the peak once the peak stood 0.3% over cost.
+  // Out at +1.5%, at -1.5%, or 0.8% under the peak once the peak stood 0.4% over cost.
   // A wider target or a time limit did not win more often; a 1% stop lost the dev window.
-  first: { look: 240, dip: 0.004, bounce: 0, takeProfit: 0.015, stop: 0.015, trailAfter: 0.003, trail: 0.008, maxBars: 0, entries: 1 },
-  // Leg 2, the washout: 2.25% under the 6-hour high, bought at once and held to the end.
-  // No target: the days this leg wins are the days the bounce runs into the close.
-  second: { look: 360, dip: 0.0225, bounce: 0, takeProfit: 0, stop: 0.015, trailAfter: 0, trail: 0, maxBars: 0, entries: 1 },
+  first: { look: 240, dip: 0.004, bounce: 0, takeProfit: 0.015, stop: 0.015, trailAfter: 0.004, trail: 0.008, maxBars: 0, entries: 1 },
+  // Leg 2, the washout: 2.25% under the 12-hour high, bought at once and held to the end.
+  // No target: the days this leg wins are the days the bounce runs into the close. The 12-hour
+  // high (the 6-hour one won as often at 18:15) won more often at the other start hours.
+  second: { look: 720, dip: 0.0225, bounce: 0, takeProfit: 0, stop: 0.015, trailAfter: 0, trail: 0, maxBars: 0, entries: 1 },
   firstBar: 5,     // the first bars only set the high the pullback is measured from
   slices: 10,      // ten orders of a tenth each: about 0.7 bps of price impact a slice, not 7
   endBars: 8,      // sell what is left over the last eight bars, not in the replay's one closing sale
